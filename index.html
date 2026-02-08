@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anuradha Embroidery Designs</title>
+
+<style>
+
+/* Body */
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+}
+
+/* Header */
+.header{
+    background:#b97b7b;
+    text-align:center;
+    padding:30px 15px;
+    color:white;
+}
+
+.header img{
+    width:140px;
+    margin-bottom:10px;
+}
+
+.header h1{
+    margin:0;
+    letter-spacing:5px;
+}
+
+.header p{
+    margin-top:5px;
+    letter-spacing:3px;
+}
+
+/* Designs Grid */
+.design-container{
+    width:90%;
+    max-width:900px;
+    margin:30px auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.design-card{
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.design-card img{
+    width:100%;
+    border-radius:10px;
+}
+
+.price{
+    color:#b97b7b;
+    font-weight:bold;
+}
+
+/* WhatsApp Button */
+.whatsapp-btn{
+    display:block;
+    background:#25D366;
+    color:white;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+    text-decoration:none;
+}
+
+/* Contact */
+.contact{
+    background:#5a3434;
+    color:white;
+    text-align:center;
+    padding:30px 15px;
+    margin-top:40px;
+}
+
+.contact a{
+    color:#ffdede;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <img src="logo-bg.png">
+    <h1>ANURADHA</h1>
+    <p>EMBROIDERY DESIGNS</p>
+</div>
+
+<!-- DESIGNS LIST -->
+<div class="design-container" id="designList"></div>
+
+<!-- CONTACT -->
+<div class="contact">
+    <h2>Contact Us</h2>
+
+    <p>📞 Call: +91 9959357234</p>
+
+    <p>💬 WhatsApp: 
+        <a href="https://wa.me/919959357234" target="_blank">
+        Chat on WhatsApp
+        </a>
+    </p>
+
+    <p>📸 Instagram:</p>
+    <p>@adarsh_tailoring_material</p>
+    <p>@kulal__anu08</p>
+</div>
+
+<script>
+
+/* Load designs from local storage */
+let designs = JSON.parse(localStorage.getItem("designs")) || [];
+
+function showDesigns(){
+
+    let box = document.getElementById("designList");
+    box.innerHTML = "";
+
+    designs.forEach(d => {
+
+        box.innerHTML += `
+        <div class="design-card">
+            <img src="${d.image}">
+            <h3>${d.name}</h3>
+            <p class="price">₹ ${d.price}</p>
+
+            <a class="whatsapp-btn"
+            href="https://wa.me/919959357234?text=Hi I want ${d.name} design"
+            target="_blank">
+            Order on WhatsApp
+            </a>
+        </div>
+        `;
+    });
+}
+
+showDesigns();
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Anuradha Embroidery</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background:url("logo-bg.png") center/cover no-repeat fixed;
+}
+
+/* Header */
+.header{
+text-align:center;
+padding:30px 20px;
+color:white;
+}
+
+.header img{
+width:80px;
+margin-bottom:10px;
+}
+
+.header h1{
+letter-spacing:5px;
+}
+
+/* Upload Box */
+.upload-box{
+background:#fff;
+width:90%;
+max-width:500px;
+margin:20px auto;
+padding:25px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+}
+
+.upload-box h2{
+text-align:center;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+.add-btn{
+width:100%;
+padding:14px;
+background:#6b3f3f;
+color:white;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+/* Designs */
+.design-container{
+max-width:900px;
+margin:auto;
+}
+
+.design-card{
+background:white;
+margin:20px;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.design-card img{
+width:100%;
+max-width:350px;
+border-radius:10px;
+}
+
+.price{
+color:#a66;
+font-weight:bold;
+font-size:18px;
+margin:10px 0;
+}
+
+.whatsapp{
+background:#25D366;
+color:white;
+padding:14px;
+display:block;
+border-radius:10px;
+text-decoration:none;
+margin-top:10px;
+}
+
+.delete-btn{
+background:#ff4444;
+color:white;
+padding:12px;
+border:none;
+border-radius:10px;
+width:100%;
+margin-top:10px;
+cursor:pointer;
+}
+
+.delete-btn:hover{
+background:#cc0000;
+}
+
+/* CONTACT SECTION (Added Only This) */
+.contact{
+background:#5a2d2d;
+color:white;
+text-align:center;
+padding:30px 20px;
+margin-top:40px;
+}
+
+.contact a{
+color:#ffdede;
+text-decoration:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header">
+<img src="logo-bg.png">
+<h1>ANURADHA</h1>
+<p>EMBROIDERY DESIGNS</p>
+</div>
+
+<div class="upload-box">
+
+<h2>Upload New Design</h2>
+
+<input type="text" id="name" placeholder="Design Name">
+<input type="number" id="price" placeholder="Price">
+<input type="file" id="image">
+
+<button class="add-btn" onclick="addDesign()">Add Design</button>
+
+</div>
+
+<div class="design-container" id="designList"></div>
+
+<!-- CONTACT DETAILS (NEW - AS YOUR SCREENSHOT STYLE) -->
+
+<div class="contact">
+<h2>Contact Us</h2>
+
+<p>📞 Call: +91 9959357234</p>
+
+<p>💬 WhatsApp:
+<a href="https://wa.me/919959357234" target="_blank">
+Chat on WhatsApp
+</a>
+</p>
+
+<p>📸 Instagram:</p>
+<p>@adarsh_tailoring_material</p>
+<p>@kulal__anu08</p>
+
+</div>
+
+<script>
+
+function addDesign(){
+
+let name=document.getElementById("name").value;
+let price=document.getElementById("price").value;
+let file=document.getElementById("image").files[0];
+
+if(!name || !price || !file){
+alert("Fill all fields");
+return;
+}
+
+let reader=new FileReader();
+
+reader.onload=function(e){
+
+let designs=JSON.parse(localStorage.getItem("designs")) || [];
+
+designs.push({
+name:name,
+price:price,
+image:e.target.result
+});
+
+localStorage.setItem("designs",JSON.stringify(designs));
+
+location.reload();
+
+};
+
+reader.readAsDataURL(file);
+}
+
+/* Load Designs */
+
+function loadDesigns(){
+
+let designs=JSON.parse(localStorage.getItem("designs")) || [];
+
+let container=document.getElementById("designList");
+
+container.innerHTML="";
+
+designs.forEach((d,index)=>{
+
+container.innerHTML+=`
+
+<div class="design-card">
+
+<img src="${d.image}">
+
+<h3>${d.name}</h3>
+
+<p class="price">₹ ${d.price}</p>
+
+<a class="whatsapp"
+href="https://wa.me/919959357234?text=Hi I want ${d.name}"
+target="_blank">
+Order on WhatsApp
+</a>
+
+<button class="delete-btn" onclick="deleteDesign(${index})">
+Delete Design
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* DELETE FUNCTION */
+
+function deleteDesign(index){
+
+let designs=JSON.parse(localStorage.getItem("designs")) || [];
+
+if(confirm("Delete this design?")){
+designs.splice(index,1);
+localStorage.setItem("designs",JSON.stringify(designs));
+location.reload();
+}
+
+}
+
+loadDesigns();
+
+</script>
+
+</body>
+</html>
